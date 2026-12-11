@@ -1,60 +1,113 @@
-<div align="center">
+# Hydrangea Launcher
 
-# ⚡ Litmus Launcher
-
-**An ultra-lightweight, zero-bloat MINECRAFT launcher engineered for low-end and minimalist setups.**
-
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
-[![Code Size](https://img.shields.io/badge/Codebase-1%2C166_Lines-success?style=for-the-badge)](#architecture--engineering)
-[![License](https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge)](LICENSE)
-
-*Blazing fast • Negligible CPU/GPU/RAM usage • Clean UI • 100% Offline Support*
-
-</div>
+A fast, zero-dependency Minecraft launcher written in pure Python, featuring a TGUI inspired interface, Offline authentication, Modrinth integration, and more.
 
 ---
 
-## 📖 Overview
+## Features (Described by Gemini)
 
-**Litmus Launcher** is a minimalist MINECRFAT launcher built from the ground up in pure Python. Designed specifically for low-spec machines, legacy hardware, and resource-conscious power users, it eliminates background telemetry, and heavy GPU animations and NO ADS!
-
-Originally spanning **10,000+ lines of code**, the entire architecture was aggressively refactored and distilled down to just **1,166 lines**—delivering maximum execution speed and rock-solid stability in a tiny footprint by using AI models like Gemini 4 Argon and opus 5.5
+- **Zero External Dependencies**: Runs on standard Python 3 (`tkinter`, `urllib`, `ssl`, `zipfile`, `tarfile`, `socket`, `xml.etree.ElementTree`). No `pip install` required.
+- **The Line (`>`) Command Bar**: Control the entire launcher with natural verb commands (`launch`, `show`, `install`, `find`, `set`, `split`, `verify`, `backup`) and live autocomplete. Clicking any UI button echoes its corresponding command so you can learn the keyboard flow effortlessly.
+- **11 Built-in Workspace Sheets**:
+  - `00 home` — Clock, active instance/account overview, and quick actions
+  - `01 versions` — Vanilla releases, snapshots, historical builds, Fabric, Quilt, Forge, NeoForge, and OptiFine `.jar`
+  - `02 mods` — Modrinth v2 search (mods, modpacks, resource packs, shaders, data packs), `.mrpack` importer, and local `.disabled` toggle
+  - `03 instances` — Isolated game directories and one-click ZIP backups
+  - `04 accounts` — Offline profiles, Microsoft OAuth2 (Device Code), Yggdrasil / Ely.by (`authlib-injector`), and pure-Python skin preview/upload
+  - `05 servers` — Binary NBT `servers.dat` editor, live TCP Server List Ping (latency, players, MOTD), and direct connect
+  - `06 files` — Instance file browser with inline text/config preview
+  - `07 monitor` — Live process table, color-coded kernel/game logs, and crash diagnostics
+  - `08 settings` — Java, memory, display resolution, themes, version filters, and storage
+  - `09 tour` — 7-step interactive onboarding
+  - `10 help` — Verb grammar and shortcut reference
+- **Automatic Java Provisioning**: Detects existing JDKs/JREs across system paths or downloads Adoptium Temurin (Java 8, 17, or 21) directly into `~/.Hydrangea/runtime`.
+- **Multi-Threaded SHA-1 Downloads**: Concurrent asset/library fetching with atomic `.part` downloads and full integrity verification (`verify`).
+- **Dual Themes**: Switch live between **Dark** (`#0B0B0C` / `#C8FF00`) and **Light** (`#F3F3EE` / `#72A600`).
 
 ---
 
-## ✨ Key Features
+## Requirements
 
-- **🪶 Lightweight:** Leaves virtually zero impact on CPU, GPU, and RAM—freeing up system resources for the applications and games you want to multitask with.
-- **⚡ Speed:** Instantaneous cold-boot times with zero splash-screen delays or heavy runtime initialization (Condition may apply)
-- **🔌 Offline Login:** Full offline profile support out of the box—no mandatory cloud syncs, online account checks, or background network polling.
-- **🎨 Clean, Distraction-Free UI:** A sharp, responsive interface focused purely on quick navigation and usability without visual clutter and ADs.
-- **📦 Single-Codebase Simplicity:** Built entirely in Python with minimal external dependencies, making it effortless to audit, customize, or compile into a standalone `.exe`.
+- **Python 3.9+** with **Tkinter** enabled (included by default on Windows and macOS; on Debian/Ubuntu Linux, install `python3-tk` if missing).
+- **Internet connection** for downloading Minecraft versions, Modrinth content, or Java runtimes.
 
 ---
 
-## 📊 Performance & Footprint
+## Installation & Usage 
 
-| Metric | Standard Launchers (TLauncher...) | Litmus Launcher |
+Clone or download `Hydrangea launcher.py` with the additional files and run it directly:
+
+```bash
+python3 "Hydrangea launcher.py"
+```
+
+### CLI Options
+
+| Flag | Description | Default |
 | :--- | :--- | :--- |
-| **Idle RAM Usage** | ~300 MB – 800 MB | **Minimal (Native Python)** |
-| **Idle CPU / GPU Load** | Continuous background usage | **~0% (Event-driven)** |
-| **Risk of Virus** | A very high chance to have virus | **100% Virus Free** |
-| **Codebase Size** | Bloated multi-module trees | **1,166 Lines (Distilled)** |
+| `--portable` | Store all launcher data in `./.Hydrangea` next to the script | Off |
+| `--root <path>` | Use a custom data directory | `~/.Hydrangea` |
+| `--theme <dark\|light>` | Override the UI theme on startup | Saved setting (`dark`) |
+| `--launch <instance>` | Immediately launch the specified instance after startup | None |
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## Command Reference ("The Line"), (Described by Gemini)
 
-- **Language:** Python 3.8+
-- **Target OS:** Compatible with legacy Windows builds
-- **Engineering Philosophy:** *Aggressive Distillation.* By stripping away redundant abstractions and legacy bloat (reducing ~10,000 lines down to 1,166 lines), Litmus Launcher minimizes memory allocation, lowers disk I/O, and keeps execution paths linear and predictable.
+Press `Ctrl+K` or `/` anywhere to focus **The Line**.
+
+| Command | Action |
+| :--- | :--- |
+| `launch [instance] [--server ip]` | Verify files and launch Minecraft (optionally direct-connecting to a server) |
+| `show <sheet>` | Open `home`, `versions`, `mods`, `instances`, `accounts`, `servers`, `files`, `monitor`, `settings`, `tour`, or `help` |
+| `install <mc_ver>` | Install a Vanilla Minecraft version |
+| `install <loader> [mc_ver]` | Install `fabric`, `quilt`, `forge`, or `neoforge` |
+| `install java <8\|17\|21>` | Download and configure Adoptium Temurin JRE/JDK |
+| `install mod <slug>` | Install a Modrinth project and its required dependencies |
+| `find <query>` | Search Modrinth and open the Catalog sheet |
+| `new instance <name> [ver]` | Create a new isolated instance |
+| `login offline <username>` | Create or switch to an offline profile |
+| `set <key> <value>` | Update settings (`appearance.theme`, `game.ram`, `game.resolution`, `java.path`, `instance`, `account`, etc.) |
+| `split [sheet]` / `unsplit` | View two sheets side-by-side (e.g., `split monitor`) |
+| `verify` | Run SHA-1 integrity verification on the active version |
+| `backup [instance]` | Create a ZIP backup in `backups/` |
+| `kill` / `clear` / `close` / `quit` | Terminate game / clear log buffer / close sheet / exit launcher |
+
+### Keyboard Shortcuts (Described by Gemini)
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Ctrl+K` or `/` | Focus The Line command bar |
+| `Tab` | Autocomplete current command suggestion |
+| `Up` / `Down` | Navigate autocomplete suggestions |
+| `Ctrl+Tab` | Cycle through workspace sheets |
+| `Escape` | Dismiss autocomplete, exit split view, or return to Home |
 
 ---
 
-### Installation
+## Data Directory Layout (Described by Gemini)
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/Amithrosky/Litmus-Launcher.git](https://github.com/Amithrosky/Litmus-Launcher.git)
-   cd Litmus-Launcher
+By default, Hydrangea stores everything cleanly under `~/.Hydrangea` (or `./.Hydrangea` in `--portable` mode):
+
+```text
+~/.Hydrangea/
+├── config.json          # Global launcher, Java, display, and theme settings
+├── accounts.json        # Saved Offline, Microsoft, and Yggdrasil profiles
+├── instances.json       # Instance metadata and loader bindings
+├── versions/            # Version JSONs, client JARs, and extracted natives
+├── libraries/           # Maven-structured Java libraries
+├── assets/              # Asset indexes, objects, and legacy virtual resources
+├── instances/<name>/    # Isolated mods/, saves/, config/, resourcepacks/, servers.dat
+├── runtime/             # Managed Adoptium Temurin Java installations
+├── skins/               # Cached and local 64x64 skin PNGs
+├── backups/             # Timestamped instance ZIP archives
+└── cache/               # Manifests, .mrpack downloads, and authlib-injector.jar
+```
+
+---
+
+## Authentication Notes 
+
+- **Offline Mode**: Works out of the box with deterministic `OfflinePlayer:` UUIDs.
+- **Microsoft Account**: Uses OAuth2 Device Code Flow. Configure your Azure Application Client ID in **Settings → Auth** or via `set auth.ms_client_id <client_id>`.
+- **Yggdrasil / Ely.by**: Automatically downloads `authlib-injector.jar` and attaches it via `-javaagent` at launch.
